@@ -75,6 +75,17 @@ export function PortfolioHero({ children }: { children?: ReactNode }) {
     };
   }, []);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+
+    document.addEventListener("keydown", handleEscape);
+    return () => document.removeEventListener("keydown", handleEscape);
+  }, [menuOpen]);
+
   const handleHeroMove = (event: React.PointerEvent<HTMLDivElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
     const x = (event.clientX - rect.left) / rect.width;
@@ -141,8 +152,7 @@ export function PortfolioHero({ children }: { children?: ReactNode }) {
       <section className="hero" id="top" aria-labelledby="hero-title">
         <div className="hero-copy">
           <p className="eyebrow">
-            <span className="status-pulse" /> MERN Stack Developer ·
-            Availability to be confirmed
+            <span className="status-pulse" /> MERN Stack Developer
           </p>
           <h1 id="hero-title">
             Muhammad Usman
@@ -190,7 +200,7 @@ export function PortfolioHero({ children }: { children?: ReactNode }) {
               </>
             )}
             <span className="portrait-label">PROFILE / 01</span>
-            <span className="portrait-coordinates">LOCATION PLACEHOLDER</span>
+            <span className="portrait-coordinates">PAKISTAN / D.I. KHAN</span>
           </div>
           <div className="visual-caption">
             <span>Developer profile</span>

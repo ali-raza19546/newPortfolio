@@ -1,6 +1,5 @@
 "use client";
 
-import { isListIndexDisabled } from "@base-ui/react/internals/composite";
 import { ArrowUpRight } from "lucide-react";
 
 const projects = [
@@ -80,7 +79,7 @@ function ProjectVisual({
     <div
       className={`project-visual ${theme} ${imageUrl ? "project-visual-image" : ""}`}
       role="img"
-      aria-label={imageAlt || `${name} project placeholder preview`}
+      aria-label={imageAlt || `${name} project preview`}
     >
       {imageUrl ? (
         <img
@@ -122,9 +121,7 @@ function ProjectVisual({
           </div>
         </div>
       )}
-      <span className="placeholder-note">
-        {imageUrl ? "Project preview" : "Project preview / replace with image"}
-      </span>
+      <span className="placeholder-note">Project preview</span>
     </div>
   );
 }
@@ -159,15 +156,10 @@ function ProjectMeta({ project }: { project: (typeof projects)[number] }) {
             View project <ArrowUpRight size={15} aria-hidden="true" />
           </a>
         ) : (
-          <button
-            className="case-study-link"
-            type="button"
-            onClick={() => document.getElementById("work-status")?.focus()}
-            aria-describedby="work-status"
-          >
-            Case study details pending{" "}
+          <a className="case-study-link" href="#contact">
+            Discuss this project{" "}
             <ArrowUpRight size={15} aria-hidden="true" />
-          </button>
+          </a>
         )}
         {project.githubUrl ? (
           <a
@@ -199,10 +191,6 @@ export function SelectedWork() {
           to how people move through an interface.
         </p>
       </div>
-      <p className="work-status" id="work-status" role="status" tabIndex={-1}>
-        Project titles, images, case studies, and technical details are
-        placeholders until verified source material is provided.
-      </p>
       <div className="projects-list">
         {projects.map((project, index) => (
           <article

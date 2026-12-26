@@ -32,7 +32,6 @@ export function EngineeringSection() {
             Practical systems thinking from interface architecture to the data layer — shaped around clarity, durability, and useful outcomes.
           </p>
         </div>
-        <p className="engineering-note">Capabilities / details pending</p>
       </div>
 
       <div className="engineering-grid">

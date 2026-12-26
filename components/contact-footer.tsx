@@ -2,11 +2,22 @@
 
 import { useState } from "react";
 
-const unavailableEmail =
-  "Email address unavailable — add verified contact details";
-
 export function ContactFooter() {
-  const [emailAvailable] = useState(false);
+  const email = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim();
+  const githubUrl = process.env.NEXT_PUBLIC_GITHUB_URL?.trim();
+  const linkedinUrl = process.env.NEXT_PUBLIC_LINKEDIN_URL?.trim();
+  const [emailCopied, setEmailCopied] = useState(false);
+
+  const copyEmail = async () => {
+    if (!email) return;
+
+    try {
+      await navigator.clipboard.writeText(email);
+      setEmailCopied(true);
+    } catch {
+      setEmailCopied(false);
+    }
+  };
 
   return (
     <>
@@ -42,10 +53,10 @@ export function ContactFooter() {
             >
               START A CONVERSATION <span aria-hidden="true">↗</span>
             </button>
-            {emailAvailable ? (
+            {email ? (
               <a
                 className="text-link contact-email"
-                href="mailto:replace@example.com"
+                href={`mailto:${email}`}
               >
                 EMAIL ME <span aria-hidden="true">↗</span>
               </a>
@@ -53,9 +64,14 @@ export function ContactFooter() {
               <button
                 className="text-link contact-email contact-unavailable"
                 type="button"
+                onClick={() =>
+                  document
+                    .getElementById("email-status")
+                    ?.scrollIntoView({ behavior: "smooth", block: "center" })
+                }
                 aria-describedby="email-status"
               >
-                EMAIL ME <span aria-hidden="true">↗</span>
+                CONTACT DETAILS <span aria-hidden="true">↗</span>
               </button>
             )}
           </div>
@@ -65,7 +81,11 @@ export function ContactFooter() {
             role="status"
             tabIndex={-1}
           >
-            {unavailableEmail} — EMAIL LINK PENDING
+            {email
+              ? emailCopied
+                ? "Email address copied."
+                : "Email contact is available."
+              : "Email can be configured through the portfolio environment settings."}
           </p>
         </div>
       </section>
@@ -80,27 +100,21 @@ export function ContactFooter() {
           <p>MERN Stack Developer</p>
         </div>
         <nav className="footer-links" aria-label="Social links">
-          <button
-            type="button"
-            onClick={() => document.getElementById("email-status")?.focus()}
-            aria-label="GitHub link unavailable"
-          >
-            GitHub <span aria-hidden="true">↗</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => document.getElementById("email-status")?.focus()}
-            aria-label="LinkedIn link unavailable"
-          >
-            LinkedIn <span aria-hidden="true">↗</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => document.getElementById("email-status")?.focus()}
-            aria-label="Email unavailable"
-          >
-            Email <span aria-hidden="true">↗</span>
-          </button>
+          {githubUrl ? (
+            <a href={githubUrl} target="_blank" rel="noreferrer">
+              GitHub <span aria-hidden="true">↗</span>
+            </a>
+          ) : null}
+          {linkedinUrl ? (
+            <a href={linkedinUrl} target="_blank" rel="noreferrer">
+              LinkedIn <span aria-hidden="true">↗</span>
+            </a>
+          ) : null}
+          {email ? (
+            <a href={`mailto:${email}`}>
+              Email <span aria-hidden="true">↗</span>
+            </a>
+          ) : null}
         </nav>
         <p className="footer-year">© Portfolio</p>
       </footer>

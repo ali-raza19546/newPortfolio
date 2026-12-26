@@ -10,11 +10,16 @@ export function CredentialsSection() {
   useEffect(() => {
     if (!open) return;
     closeButtonRef.current?.focus();
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpen(false);
     };
     document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", handleKeyDown);
+    };
   }, [open]);
 
   return (
@@ -48,7 +53,7 @@ export function CredentialsSection() {
             </div>
             <div>
               <dt>Date</dt>
-              <dd>5th Augu - 5th Sep</dd>
+              <dd>5 August - 5 September</dd>
             </div>
             <div>
               <dt>Duration</dt>

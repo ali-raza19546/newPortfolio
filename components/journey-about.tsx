@@ -4,25 +4,25 @@ import { ArrowUpRight } from "lucide-react";
 
 const experiences = [
   {
-    year: "YEAR",
-    role: "Role title unavailable",
-    company: "Company undisclosed",
+    year: "2026",
+    role: "Frontend Developer Intern",
+    company: "Progree",
     description:
-      "Professional experience details will be added when the source information is available.",
+      "Worked on frontend development tasks using React and modern web technologies.",
   },
   {
-    year: "YEAR",
-    role: "Role title unavailable",
-    company: "Company undisclosed",
+    year: "2024 – Present",
+    role: "MERN Stack Developer",
+    company: "Independent",
     description:
-      "Professional experience details will be added when the source information is available.",
+      "Building full-stack applications with MongoDB, Express.js, React, and Node.js.",
   },
   {
-    year: "YEAR",
-    role: "Role title unavailable",
-    company: "Company undisclosed",
+    year: "2026",
+    role: "Web Developer Intern",
+    company: "JPR Solutions",
     description:
-      "Professional experience details will be added when the source information is available.",
+      "Built responsive web interfaces and gained practical JavaScript development experience.",
   },
 ];
 

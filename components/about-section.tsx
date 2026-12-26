@@ -20,8 +20,6 @@ export function AboutSection() {
         </div>
         <span className="identity-caption">
           About the developer
-          <br />
-          Personal information pending
         </span>
       </div>
       <div className="about-copy">
